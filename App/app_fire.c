@@ -125,3 +125,13 @@ uint8_t Fire_GetAlarmCount(void)
 {
     return s_alarm_count;
 }
+
+void Fire_ForceAlarm(void)
+{
+    if (s_alarm_count < FIRE_ALARM_MAX) {
+        s_alarm_count++;
+        Buzzer_Beep(FIRE_ALARM_ON_MS, FIRE_ALARM_OFF_MS, FIRE_ALARM_BEEPS);
+        Debug_Printf("[FLAME] FORCED ALARM beep x%d (alm_cnt=%d)\r\n",
+                     FIRE_ALARM_BEEPS, (int)s_alarm_count);
+    }
+}

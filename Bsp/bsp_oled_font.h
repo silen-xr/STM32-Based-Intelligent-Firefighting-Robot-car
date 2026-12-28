@@ -19,5 +19,7 @@ extern const uint8_t FONT_HZ_QINGDAO_DAXUE[4][32];
 extern const uint8_t FONT_HZ_QINGDAO_XIAOSAI[6][32];
 /* 16x16 Chinese: 名字很好听 */
 extern const uint8_t FONT_HZ_NAME_HAOTING[5][32];
+/* 16x16 Chinese: 红 / 蓝 / 黄（颜色球识别显示，0=红 1=蓝 2=黄） */
+extern const uint8_t FONT_HZ_COLOR_RYB[3][32];
 
 #endif

@@ -17,6 +17,7 @@ typedef enum {
 } CarState_t;
 
 void       State_Init(void);
+void       State_AutoStart(void);       /* AUTO_START=1 时：上电自检后直接进入 RUN */
 void       State_Update20ms(void);      /* 20ms 调用 */
 CarState_t State_Get(void);
 const char *State_Name(CarState_t s);   /* ASCII 名称，OLED/串口用 */

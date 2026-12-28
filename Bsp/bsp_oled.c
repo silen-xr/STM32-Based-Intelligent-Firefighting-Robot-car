@@ -168,6 +168,36 @@ void OLED_ShowHZ16(uint8_t x, uint8_t y, const uint8_t (*bmp)[32], uint8_t count
     }
 }
 
+void OLED_ShowHZ16Scale(uint8_t x, uint8_t y, const uint8_t (*bmp)[32], uint8_t count, uint8_t scale)
+{
+    uint8_t i, row, half, col, sx, sy;
+    uint8_t b;
+    uint16_t px, py;
+
+    if (scale == 0U) {
+        return;
+    }
+    for (i = 0; i < count; i++) {
+        for (row = 0; row < 16; row++) {
+            for (half = 0; half < 2; half++) {
+                b = bmp[i][row * 2 + half];
+                for (col = 0; col < 8; col++) {
+                    if ((b >> (7 - col)) & 1U) {
+                        px = (uint16_t)x + (uint16_t)i * 16U * scale
+                             + ((uint16_t)half * 8U + col) * scale;
+                        py = (uint16_t)y + (uint16_t)row * scale;
+                        for (sy = 0; sy < scale; sy++) {
+                            for (sx = 0; sx < scale; sx++) {
+                                OLED_DrawPoint((uint8_t)(px + sx), (uint8_t)(py + sy), 1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 void OLED_Printf(uint8_t x, uint8_t y, const char *fmt, ...)
 {
     char buf[32];

@@ -23,6 +23,7 @@ int8_t  Fire_GetDirection(void);   /* 透传火焰方向，无火 99 */
 void    Fire_PointBegin(void);     /* 进入检测点位：开窗+武装（本点位只记录/报警一次） */
 void    Fire_PointDone(void);      /* 点位处理完毕：关窗，余火不再触发 */
 void    Fire_Reset(void);          /* 全部复位（重新开始比赛时用） */
-uint8_t Fire_GetAlarmCount(void);  /* 已报警点位数 0~3 */
+uint8_t Fire_GetAlarmCount(void);  /* 已报警点位数 0~4 */
+void    Fire_ForceAlarm(void);     /* 固定火源点（P5）强制报警一次：计入 FIRE_ALARM_MAX，不依赖传感器窗口 */
 
 #endif /* APP_FIRE_H */

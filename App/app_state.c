@@ -15,6 +15,7 @@
 #include "app_route.h"
 #include "app_chassis.h"
 #include "app_fire.h"
+#include "app_turret.h"
 #include "bsp_button.h"
 #include "bsp_led.h"
 #include "bsp_buzzer.h"
@@ -79,8 +80,10 @@ static void EnterState(CarState_t s)
         break;
 
     case ST_FAULT:
+        Debug_Printf("[ST] FAULT reason=%s\r\n", s_fault_reason);
         Fan_Off();
         Line_Stop();
+        Turret_Abort();                 /* 故障停机：出球舵机立即收回，转盘慢回中位 */
         LED_SetBlink(150);
         break;
 
@@ -95,6 +98,15 @@ void State_Init(void)
     s_ext_phase = 0;
     s_ext_count = 0;
     EnterState(ST_IDLE);
+}
+
+void State_AutoStart(void)
+{
+#if AUTO_START
+    if (s_state == ST_IDLE) {
+        EnterState(ST_RUN);             /* 上电自检结束直接发车，无需按键 */
+    }
+#endif
 }
 
 CarState_t State_Get(void)

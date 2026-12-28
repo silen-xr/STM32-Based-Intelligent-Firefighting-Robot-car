@@ -39,6 +39,7 @@ static uint32_t   s_lost_t0 = 0;       /* 丢线起点 */
 static uint32_t   s_open_t0 = 0;       /* 进开阔区起点（周期找线） */
 static uint32_t   s_fwd_t0 = 0;        /* 进入 NAV_FWD 起点（转弯后直行缓冲） */
 static uint32_t   s_start_t0 = 0;      /* 启动缓冲起点（防把启动区标记当线） */
+static uint32_t   s_sonar_seq = 0;     /* 超声波采样序号（供运动层判断回波是否已刷新） */
 
 void Line_Init(void)
 {
@@ -66,6 +67,7 @@ void Line_Stop(void)
 void Line_Poll100ms(void)
 {
     s_dist_cm = Sonar_GetDistanceCM();
+    s_sonar_seq++;
 }
 
 uint8_t Line_IsAvoiding(void)
@@ -76,6 +78,11 @@ uint8_t Line_IsAvoiding(void)
 float Line_GetSonarCM(void)
 {
     return s_dist_cm;
+}
+
+uint32_t Line_GetSonarSeq(void)
+{
+    return s_sonar_seq;
 }
 
 static float AbsF(float v)

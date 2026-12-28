@@ -21,6 +21,7 @@ static int32_t  s_outL = 0, s_outR = 0;    /* 当前实际输出（斜率限制�
 static uint8_t  s_hold_brake = 0;
 static uint32_t s_last_t = 0;              /* 上一拍时刻，测速窗口归一化用 */
 static int16_t  s_fltL = 0, s_fltR = 0;    /* 上拍有效反馈，丢计数防御用 */
+static uint8_t  s_fltHoldL = 0, s_fltHoldR = 0;  /* 丢计数防御只保持一拍，避免永久锁死 */
 
 static int16_t Abs16(int16_t v)
 {
@@ -39,6 +40,8 @@ void Chassis_Init(void)
     s_last_t = HAL_GetTick();
     s_fltL = 0;
     s_fltR = 0;
+    s_fltHoldL = 0;
+    s_fltHoldR = 0;
     Motor_Brake();
 }
 
@@ -78,6 +81,8 @@ void Chassis_Stop(void)
     s_last_t = HAL_GetTick();
     s_fltL = 0;
     s_fltR = 0;
+    s_fltHoldL = 0;
+    s_fltHoldR = 0;
     Motor_Brake();
 }
 
@@ -117,6 +122,8 @@ void Chassis_Update20ms(void)
         s_last_t = HAL_GetTick();
         s_fltL = 0;
         s_fltR = 0;
+        s_fltHoldL = 0;
+        s_fltHoldR = 0;
         return;
     }
 
@@ -145,15 +152,19 @@ void Chassis_Update20ms(void)
      * 左右编码器线束在一起时两轮同时中招 -> 突然加速。物理上速度一拍最多
      * 变化很小，不可能骤降到上拍 1/4 以下；遇到这种骤降沿用上拍有效值
      * （只喂 PI，里程计不受影响），下一拍恢复照常用。 */
-    if (Abs16(dl) * 4 < Abs16(s_fltL) && Abs16(s_fltL) >= 10) {
+    if (Abs16(dl) * 4 < Abs16(s_fltL) && Abs16(s_fltL) >= 10 && s_fltHoldL == 0U) {
         dl = s_fltL;
+        s_fltHoldL = 1U;
     } else {
         s_fltL = dl;
+        s_fltHoldL = 0U;
     }
-    if (Abs16(dr) * 4 < Abs16(s_fltR) && Abs16(s_fltR) >= 10) {
+    if (Abs16(dr) * 4 < Abs16(s_fltR) && Abs16(s_fltR) >= 10 && s_fltHoldR == 0U) {
         dr = s_fltR;
+        s_fltHoldR = 1U;
     } else {
         s_fltR = dr;
+        s_fltHoldR = 0U;
     }
 
     s_spdL = dl;

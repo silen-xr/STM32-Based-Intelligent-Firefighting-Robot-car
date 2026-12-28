@@ -17,6 +17,7 @@ void OLED_ShowChar(uint8_t x, uint8_t y, char c);         /* ASCII 8x16 */
 void OLED_ShowString(uint8_t x, uint8_t y, const char *s);
 void OLED_ShowNum(uint8_t x, uint8_t y, int32_t num, uint8_t len);
 void OLED_ShowHZ16(uint8_t x, uint8_t y, const uint8_t (*bmp)[32], uint8_t count);
+void OLED_ShowHZ16Scale(uint8_t x, uint8_t y, const uint8_t (*bmp)[32], uint8_t count, uint8_t scale);
 void OLED_Printf(uint8_t x, uint8_t y, const char *fmt, ...);
 
 #endif /* BSP_OLED_H */
