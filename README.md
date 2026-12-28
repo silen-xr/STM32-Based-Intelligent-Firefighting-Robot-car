@@ -107,6 +107,11 @@
 
 外设时钟、TIM、ADC、I²C 和 GPIO 的具体初始化见 `Core/` 与 `Firefightingcar.ioc`。
 
+### 硬件设计文件
+
+- [原理图.pdf](hardware/原理图.pdf)：主控板原理图 PDF
+- [PCB 工程（立创 EDA 专业版）](hardware/AAA这个名字很好听对不对PCB工程-12-26.epro2)：2026-12-26 版工程文件，可使用立创 EDA 专业版打开；工程标题为 `QDU_STM32BasedIntelligentFirefightingRobotCar_copy`
+
 ---
 
 ## 软件架构
