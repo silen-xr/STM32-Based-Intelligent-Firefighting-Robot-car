@@ -22,6 +22,24 @@
 
 ---
 
+## 目录
+
+- [项目简介](#项目简介)
+- [通讯交流](#通讯交流)
+- [场地与点位](#场地与点位)
+- [硬件系统](#硬件系统)
+  - [主要器件](#主要器件)
+  - [引脚分配](#引脚分配)
+  - [硬件设计文件](#硬件设计文件)
+- [软件架构](#软件架构)
+- [核心控制逻辑](#核心控制逻辑)
+- [编译与烧录](#编译与烧录)
+- [当前限制与后续改进](#当前限制与后续改进)
+- [参考资料](#参考资料)
+- [团队与致谢](#团队与致谢)
+
+---
+
 ## 通讯交流
 
 请使用飞书扫描下方二维码，加入 **智能消防小车_26.12大一上** 交流群：
@@ -111,6 +129,7 @@
 
 - [原理图.pdf](hardware/原理图.pdf)：主控板原理图 PDF
 - [PCB 工程（立创 EDA 专业版）](hardware/AAA这个名字很好听对不对PCB工程-12-26.epro2)：2026-12-26 版工程文件，可使用立创 EDA 专业版打开；工程标题为 `QDU_STM32BasedIntelligentFirefightingRobotCar_copy`
+- [硬件设计文件说明](hardware/README.md)：文件清单、打开方式与硬件版本备注
 
 ---
 
@@ -139,11 +158,14 @@ Firefightingcar/
 ├── Drivers/                 # STM32F1 HAL 与 CMSIS
 ├── MDK-ARM/                 # Keil µVision 工程
 ├── firmware/                # 最终编译 HEX
+├── hardware/                # 原理图 PDF 与立创 EDA PCB 工程
+├── mechanical structure/    # 机械结构概览（SolidWorks 2025）
 ├── Firefightingcar.ioc      # CubeMX 工程配置
 ├── .mxproject
 ├── image1.png / image2.png  # 场地尺寸与点位图
+├── feishu_group_qr.png      # 飞书交流群二维码
 ├── 智能灭火小车校赛规则.md
-└── mechanical structure/    # 机械结构概览（SolidWorks 2025）
+└── README.md                # 项目说明
 ```
 
 ### 任务调度
@@ -247,11 +269,7 @@ Firefightingcar/
 
 2. 选择目标 `STM32F103C8`，Rebuild 后通过 SWD 下载。
 3. 最终版本在 Keil MDK-ARM 5 下编译结果为 **0 Error(s), 0 Warning(s)**。
-4. 已编译好的最终固件：
-
-   ```text
-   firmware/Firefightingcar_W12-W14_moving_fire_beep2.hex
-   ```
+4. 已编译好的最终固件：[firmware/Firefightingcar_W12-W14_moving_fire_beep2.hex](firmware/Firefightingcar_W12-W14_moving_fire_beep2.hex)
 
 5. 如需修改外设配置，可用 STM32CubeMX 打开 `Firefightingcar.ioc` 重新生成 `Core/` 初始化代码；应用层和驱动层代码位于 `App/` 与 `Bsp/`，不依赖 CubeMX 重新生成。
 
@@ -286,8 +304,10 @@ Firefightingcar/
 
 - [智能灭火小车校赛规则](智能灭火小车校赛规则.md)
 - [机械结构概览](mechanical%20structure/概览.md)
-- 场地尺寸与点位图：`image1.png`、`image2.png`
-- 固件配置与标定参数：`App/app_config.h`
+- [原理图](hardware/原理图.pdf) 与 [PCB 工程（立创 EDA 专业版）](hardware/AAA这个名字很好听对不对PCB工程-12-26.epro2)
+- [最终固件 HEX](firmware/Firefightingcar_W12-W14_moving_fire_beep2.hex) 与 [Keil 工程](MDK-ARM/Firefightingcar.uvprojx)
+- [场地尺寸图](image1.png)、[场地分区与点位图](image2.png)
+- [固件配置与标定参数](App/app_config.h)
 
 ---
 
